@@ -1,0 +1,11 @@
+estrategy,false negatives,false positives,"expected cost per 1,000 patients (FN=10, FP=1)"
+"No one is screened (everyone is ""no stroke"")",49,0,479.92164544564156
+"Everyone is flagged as ""at risk""",0,972,952.0078354554358
+Logistic regression (all features),5,281,324.1919686581782
+KNN (all features),6,323,375.1224289911851
+Decision tree (all features),8,374,444.6620959843291
+RUSBoost (new) (all features),18,160,333.0068560235064
+Logistic regression (important features),5,310,352.5954946131244
+KNN (important features),5,380,421.1557296767874
+Decision tree (important features),3,460,479.92164544564156
+RUSBoost (new) (important features),49,0,479.92164544564156

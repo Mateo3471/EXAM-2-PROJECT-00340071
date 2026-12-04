@@ -1,0 +1,940 @@
+{
+ "limpieza": [
+  {
+   "Issue": "Work with garbage text",
+   "Affected rows": 7,
+   "Action": "delete rows",
+   "Stroke cases among them": 2
+  },
+  {
+   "Issue": "Gender = 'Other'",
+   "Affected rows": 1,
+   "Action": "delete row",
+   "Stroke cases among them": 0
+  },
+  {
+   "Issue": "BMI outside [10, 100]",
+   "Affected rows": 4,
+   "Action": "convert to NaN",
+   "Stroke cases among them": 0
+  }
+ ],
+ "n_raw": 5110,
+ "n_clean": 5102,
+ "n_stroke": 247,
+ "prevalence": 0.04841238729909839,
+ "imbalance_ratio": 19.655870445344128,
+ "num_tab": [
+  {
+   "feature": "age",
+   "median without stroke": 43.0,
+   "median with stroke": 71.0,
+   "p-value (Mann-Whitney)": 0.0,
+   "Univariate AUC": 0.8344
+  },
+  {
+   "feature": "avg_glucose",
+   "median without stroke": 91.47,
+   "median with stroke": 105.22,
+   "p-value (Mann-Whitney)": 0.0,
+   "Univariate AUC": 0.6107
+  },
+  {
+   "feature": "bmi",
+   "median without stroke": 28.0,
+   "median with stroke": 29.65,
+   "p-value (Mann-Whitney)": 0.0001,
+   "Univariate AUC": 0.5791
+  }
+ ],
+ "cat_tab": [
+  {
+   "feature": "heart_disease",
+   "chi2": 86.4321,
+   "p-value": 0.0,
+   "Cramér V": 0.1302
+  },
+  {
+   "feature": "hypertension",
+   "chi2": 82.7513,
+   "p-value": 0.0,
+   "Cramér V": 0.1274
+  },
+  {
+   "feature": "married",
+   "chi2": 57.9135,
+   "p-value": 0.0,
+   "Cramér V": 0.1065
+  },
+  {
+   "feature": "work",
+   "chi2": 49.4034,
+   "p-value": 0.0,
+   "Cramér V": 0.0984
+  },
+  {
+   "feature": "smoking",
+   "chi2": 30.2451,
+   "p-value": 0.0,
+   "Cramér V": 0.077
+  },
+  {
+   "feature": "residence_urban",
+   "chi2": 1.1068,
+   "p-value": 0.2928,
+   "Cramér V": 0.0147
+  },
+  {
+   "feature": "male",
+   "chi2": 0.4574,
+   "p-value": 0.4989,
+   "Cramér V": 0.0095
+  }
+ ],
+ "rates": {
+  "hypertension": {
+   "0": 0.0393,
+   "1": 0.1325
+  },
+  "heart_disease": {
+   "0": 0.0416,
+   "1": 0.1673
+  },
+  "age_bins": {
+   "(0, 20]": 0.002,
+   "(20, 40]": 0.0049,
+   "(40, 60]": 0.0404,
+   "(60, 70]": 0.0825,
+   "(70, 100]": 0.1794
+  },
+  "work": {
+   "Govt_job": 0.0502,
+   "Never_worked": 0.0,
+   "Private": 0.0504,
+   "Self-employed": 0.0795,
+   "children": 0.0029
+  },
+  "smoking": {
+   "Unknown": 0.0298,
+   "formerly smoked": 0.0792,
+   "never smoked": 0.0471,
+   "smokes": 0.0534
+  }
+ },
+ "corr_stroke": {
+  "age": 0.2486,
+  "heart_disease": 0.1322,
+  "hypertension": 0.1289,
+  "married": 0.1075,
+  "work_children": -0.0836,
+  "avg_glucose": 0.0823,
+  "smoking_formerly smoked": 0.0656,
+  "work_Self-employed": 0.0632,
+  "smoking_Unknown": -0.0571,
+  "bmi": 0.0553,
+  "residence_urban": 0.0156,
+  "work_Never_worked": -0.0148,
+  "work_Private": 0.0106,
+  "male": 0.0104,
+  "smoking_smokes": 0.0099,
+  "smoking_never smoked": -0.0045,
+  "work_Govt_job": 0.0033
+ },
+ "pairs": {
+  "age ~ married": 0.664,
+  "age ~ work_children": -0.59,
+  "married ~ work_children": -0.545,
+  "work_children ~ smoking_Unknown": 0.513,
+  "work_Private ~ work_Self-employed": -0.505,
+  "smoking_Unknown ~ smoking_never smoked": -0.505,
+  "bmi ~ work_children": -0.488,
+  "work_Private ~ work_children": -0.456,
+  "work_Govt_job ~ work_Private": -0.444,
+  "bmi ~ married": 0.384,
+  "age ~ bmi": 0.374,
+  "age ~ smoking_Unknown": -0.355,
+  "smoking_formerly smoked ~ smoking_never smoked": -0.351
+ },
+ "split": [
+  {
+   "conjunto": "train",
+   "patients": 3060,
+   "casos ACV": 148,
+   "% ACV": 4.84
+  },
+  {
+   "conjunto": "val",
+   "patients": 1021,
+   "casos ACV": 50,
+   "% ACV": 4.9
+  },
+  {
+   "conjunto": "test",
+   "patients": 1021,
+   "casos ACV": 49,
+   "% ACV": 4.8
+  }
+ ],
+ "strategy": {
+  "friedman_chi2": 80.35346756152127,
+  "friedman_p": 1.4659464721347468e-16,
+  "ranks": {
+   "none": 4.84,
+   "rus": 2.21,
+   "ros": 2.64,
+   "smote": 2.79,
+   "smote_rus": 2.51
+  },
+  "best_rank": "rus",
+  "summary": {
+   "mcc": {
+    "none": 0.0523,
+    "rus": 0.2225,
+    "ros": 0.2141,
+    "smote": 0.2035,
+    "smote_rus": 0.2072
+   },
+   "recall": {
+    "none": 0.0241,
+    "rus": 0.7836,
+    "ros": 0.6783,
+    "smote": 0.6579,
+    "smote_rus": 0.6927
+   },
+   "precision": {
+    "none": 0.1947,
+    "rus": 0.1179,
+    "ros": 0.126,
+    "smote": 0.1218,
+    "smote_rus": 0.1205
+   },
+   "pr_auc": {
+    "none": 0.1869,
+    "rus": 0.168,
+    "ros": 0.1546,
+    "smote": 0.1516,
+    "smote_rus": 0.1614
+   }
+  },
+  "posthoc": [
+   {
+    "vs. strategy": "none",
+    "mean MCC difference": 0.1702,
+    "p-value (Wilcoxon)": 0.0,
+    "p-value ajustado (Holm)": 0.0,
+    "Significant (α=0.05)?": "sí"
+   },
+   {
+    "vs. strategy": "ros",
+    "mean MCC difference": 0.0084,
+    "p-value (Wilcoxon)": 0.2124,
+    "p-value ajustado (Holm)": 0.2413,
+    "Significant (α=0.05)?": "no"
+   },
+   {
+    "vs. strategy": "smote",
+    "mean MCC difference": 0.0189,
+    "p-value (Wilcoxon)": 0.0055,
+    "p-value ajustado (Holm)": 0.0165,
+    "Significant (α=0.05)?": "sí"
+   },
+   {
+    "vs. strategy": "smote_rus",
+    "mean MCC difference": 0.0153,
+    "p-value (Wilcoxon)": 0.1206,
+    "p-value ajustado (Holm)": 0.2413,
+    "Significant (α=0.05)?": "no"
+   }
+  ]
+ },
+ "best_params_full": {
+  "Logistic regression": {
+   "C": 0.29103452540465047,
+   "penalty": "l2"
+  },
+  "KNN": {
+   "n_neighbors": 94,
+   "weights": "distance",
+   "p": 1
+  },
+  "Decision tree": {
+   "max_depth": 4,
+   "min_samples_leaf": 22,
+   "criterion": "gini"
+  },
+  "RUSBoost (new)": {
+   "n_estimators": 299,
+   "learning_rate": 0.10787210522530843,
+   "max_depth": 3
+  }
+ },
+ "cv_mcc_full": {
+  "Logistic regression": 0.24572685135730282,
+  "KNN": 0.25009781513015544,
+  "Decision tree": 0.21378097368951132,
+  "RUSBoost (new)": 0.287385691588577
+ },
+ "metrics_full": {
+  "Logistic regression": {
+   "train": {
+    "accuracy": 0.7235,
+    "precision": 0.1295,
+    "recall": 0.8243,
+    "specificity": 0.7184,
+    "f1": 0.2239,
+    "roc_auc": 0.8515,
+    "pr_auc": 0.2181,
+    "mcc": 0.2522,
+    "tn": 2092.0,
+    "fp": 820.0,
+    "fn": 26.0,
+    "tp": 122.0
+   },
+   "val": {
+    "accuracy": 0.7199,
+    "precision": 0.1335,
+    "recall": 0.86,
+    "specificity": 0.7127,
+    "f1": 0.2312,
+    "roc_auc": 0.8413,
+    "pr_auc": 0.275,
+    "mcc": 0.266,
+    "tn": 692.0,
+    "fp": 279.0,
+    "fn": 7.0,
+    "tp": 43.0
+   },
+   "test": {
+    "accuracy": 0.7199,
+    "precision": 0.1354,
+    "recall": 0.898,
+    "specificity": 0.7109,
+    "f1": 0.2353,
+    "roc_auc": 0.8543,
+    "pr_auc": 0.2163,
+    "mcc": 0.2794,
+    "tn": 691.0,
+    "fp": 281.0,
+    "fn": 5.0,
+    "tp": 44.0
+   }
+  },
+  "KNN": {
+   "train": {
+    "accuracy": 0.6938,
+    "precision": 0.1364,
+    "recall": 1.0,
+    "specificity": 0.6782,
+    "f1": 0.2401,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "mcc": 0.3042,
+    "tn": 1975.0,
+    "fp": 937.0,
+    "fn": 0.0,
+    "tp": 148.0
+   },
+   "val": {
+    "accuracy": 0.6611,
+    "precision": 0.1105,
+    "recall": 0.84,
+    "specificity": 0.6519,
+    "f1": 0.1953,
+    "roc_auc": 0.841,
+    "pr_auc": 0.2715,
+    "mcc": 0.2196,
+    "tn": 633.0,
+    "fp": 338.0,
+    "fn": 8.0,
+    "tp": 42.0
+   },
+   "test": {
+    "accuracy": 0.6778,
+    "precision": 0.1175,
+    "recall": 0.8776,
+    "specificity": 0.6677,
+    "f1": 0.2072,
+    "roc_auc": 0.859,
+    "pr_auc": 0.2291,
+    "mcc": 0.243,
+    "tn": 649.0,
+    "fp": 323.0,
+    "fn": 6.0,
+    "tp": 43.0
+   }
+  },
+  "Decision tree": {
+   "train": {
+    "accuracy": 0.631,
+    "precision": 0.1073,
+    "recall": 0.9054,
+    "specificity": 0.6171,
+    "f1": 0.1918,
+    "roc_auc": 0.8368,
+    "pr_auc": 0.1559,
+    "mcc": 0.2281,
+    "tn": 1797.0,
+    "fp": 1115.0,
+    "fn": 14.0,
+    "tp": 134.0
+   },
+   "val": {
+    "accuracy": 0.618,
+    "precision": 0.1083,
+    "recall": 0.94,
+    "specificity": 0.6014,
+    "f1": 0.1942,
+    "roc_auc": 0.8266,
+    "pr_auc": 0.1574,
+    "mcc": 0.2364,
+    "tn": 584.0,
+    "fp": 387.0,
+    "fn": 3.0,
+    "tp": 47.0
+   },
+   "test": {
+    "accuracy": 0.6259,
+    "precision": 0.0988,
+    "recall": 0.8367,
+    "specificity": 0.6152,
+    "f1": 0.1767,
+    "roc_auc": 0.8159,
+    "pr_auc": 0.1624,
+    "mcc": 0.1967,
+    "tn": 598.0,
+    "fp": 374.0,
+    "fn": 8.0,
+    "tp": 41.0
+   }
+  },
+  "RUSBoost (new)": {
+   "train": {
+    "accuracy": 0.8399,
+    "precision": 0.1989,
+    "recall": 0.7635,
+    "specificity": 0.8438,
+    "f1": 0.3156,
+    "roc_auc": 0.8937,
+    "pr_auc": 0.3173,
+    "mcc": 0.3351,
+    "tn": 2457.0,
+    "fp": 455.0,
+    "fn": 35.0,
+    "tp": 113.0
+   },
+   "val": {
+    "accuracy": 0.8188,
+    "precision": 0.1503,
+    "recall": 0.58,
+    "specificity": 0.8311,
+    "f1": 0.2387,
+    "roc_auc": 0.8302,
+    "pr_auc": 0.1851,
+    "mcc": 0.2266,
+    "tn": 807.0,
+    "fp": 164.0,
+    "fn": 21.0,
+    "tp": 29.0
+   },
+   "test": {
+    "accuracy": 0.8257,
+    "precision": 0.1623,
+    "recall": 0.6327,
+    "specificity": 0.8354,
+    "f1": 0.2583,
+    "roc_auc": 0.8442,
+    "pr_auc": 0.1799,
+    "mcc": 0.2565,
+    "tn": 812.0,
+    "fp": 160.0,
+    "fn": 18.0,
+    "tp": 31.0
+   }
+  }
+ },
+ "n_learners": 77,
+ "best_model_full": "Logistic regression",
+ "bootstrap_ci": {
+  "MCC": {
+   "IC95% inf": 0.2245,
+   "mediana": 0.2796,
+   "IC95% sup": 0.3284
+  },
+  "Recall": {
+   "IC95% inf": 0.807,
+   "mediana": 0.9018,
+   "IC95% sup": 0.9762
+  },
+  "Precision": {
+   "IC95% inf": 0.1015,
+   "mediana": 0.1352,
+   "IC95% sup": 0.1719
+  },
+  "PR-AUC": {
+   "IC95% inf": 0.1502,
+   "mediana": 0.2306,
+   "IC95% sup": 0.3389
+  }
+ },
+ "importance": [
+  {
+   "feature": "age",
+   "perm_mean": 0.1343,
+   "perm_std": 0.00979,
+   "gini": 0.42865,
+   "seleccionada": true
+  },
+  {
+   "feature": "bmi",
+   "perm_mean": 0.05282,
+   "perm_std": 0.01094,
+   "gini": 0.16409,
+   "seleccionada": true
+  },
+  {
+   "feature": "smoking",
+   "perm_mean": 0.01975,
+   "perm_std": 0.01496,
+   "gini": 0.06363,
+   "seleccionada": true
+  },
+  {
+   "feature": "hypertension",
+   "perm_mean": 0.0014,
+   "perm_std": 0.01435,
+   "gini": 0.03022,
+   "seleccionada": false
+  },
+  {
+   "feature": "residence_urban",
+   "perm_mean": -0.01069,
+   "perm_std": 0.01224,
+   "gini": 0.02288,
+   "seleccionada": false
+  },
+  {
+   "feature": "married",
+   "perm_mean": -0.01073,
+   "perm_std": 0.01115,
+   "gini": 0.03286,
+   "seleccionada": false
+  },
+  {
+   "feature": "avg_glucose",
+   "perm_mean": -0.01166,
+   "perm_std": 0.01326,
+   "gini": 0.15605,
+   "seleccionada": false
+  },
+  {
+   "feature": "heart_disease",
+   "perm_mean": -0.01361,
+   "perm_std": 0.0049,
+   "gini": 0.01702,
+   "seleccionada": false
+  },
+  {
+   "feature": "male",
+   "perm_mean": -0.0154,
+   "perm_std": 0.00694,
+   "gini": 0.01874,
+   "seleccionada": false
+  },
+  {
+   "feature": "work",
+   "perm_mean": -0.02354,
+   "perm_std": 0.01656,
+   "gini": 0.06586,
+   "seleccionada": false
+  }
+ ],
+ "sel_vars": [
+  "age",
+  "bmi",
+  "smoking"
+ ],
+ "best_params_red": {
+  "Logistic regression": {
+   "C": 0.21592659586388468,
+   "penalty": "l1"
+  },
+  "KNN": {
+   "n_neighbors": 95,
+   "weights": "uniform",
+   "p": 2
+  },
+  "Decision tree": {
+   "max_depth": 2,
+   "min_samples_leaf": 4,
+   "criterion": "gini"
+  },
+  "RUSBoost (new)": {
+   "n_estimators": 159,
+   "learning_rate": 0.4027371163445257,
+   "max_depth": 1
+  }
+ },
+ "metrics_red": {
+  "Logistic regression": {
+   "train": {
+    "accuracy": 0.6997,
+    "precision": 0.1209,
+    "recall": 0.8311,
+    "specificity": 0.693,
+    "f1": 0.2112,
+    "roc_auc": 0.8444,
+    "pr_auc": 0.2102,
+    "mcc": 0.2387,
+    "tn": 2018.0,
+    "fp": 894.0,
+    "fn": 25.0,
+    "tp": 123.0
+   },
+   "val": {
+    "accuracy": 0.6827,
+    "precision": 0.1173,
+    "recall": 0.84,
+    "specificity": 0.6746,
+    "f1": 0.2059,
+    "roc_auc": 0.8403,
+    "pr_auc": 0.2593,
+    "mcc": 0.2327,
+    "tn": 655.0,
+    "fp": 316.0,
+    "fn": 8.0,
+    "tp": 42.0
+   },
+   "test": {
+    "accuracy": 0.6915,
+    "precision": 0.1243,
+    "recall": 0.898,
+    "specificity": 0.6811,
+    "f1": 0.2184,
+    "roc_auc": 0.8463,
+    "pr_auc": 0.2062,
+    "mcc": 0.2601,
+    "tn": 662.0,
+    "fp": 310.0,
+    "fn": 5.0,
+    "tp": 44.0
+   }
+  },
+  "KNN": {
+   "train": {
+    "accuracy": 0.6137,
+    "precision": 0.1023,
+    "recall": 0.8986,
+    "specificity": 0.5992,
+    "f1": 0.1837,
+    "roc_auc": 0.8418,
+    "pr_auc": 0.1938,
+    "mcc": 0.2161,
+    "tn": 1745.0,
+    "fp": 1167.0,
+    "fn": 15.0,
+    "tp": 133.0
+   },
+   "val": {
+    "accuracy": 0.6024,
+    "precision": 0.1027,
+    "recall": 0.92,
+    "specificity": 0.586,
+    "f1": 0.1847,
+    "roc_auc": 0.8255,
+    "pr_auc": 0.1936,
+    "mcc": 0.2201,
+    "tn": 569.0,
+    "fp": 402.0,
+    "fn": 4.0,
+    "tp": 46.0
+   },
+   "test": {
+    "accuracy": 0.6229,
+    "precision": 0.1038,
+    "recall": 0.898,
+    "specificity": 0.6091,
+    "f1": 0.186,
+    "roc_auc": 0.8344,
+    "pr_auc": 0.1606,
+    "mcc": 0.2199,
+    "tn": 592.0,
+    "fp": 380.0,
+    "fn": 5.0,
+    "tp": 44.0
+   }
+  },
+  "Decision tree": {
+   "train": {
+    "accuracy": 0.5418,
+    "precision": 0.0929,
+    "recall": 0.9662,
+    "specificity": 0.5203,
+    "f1": 0.1694,
+    "roc_auc": 0.8175,
+    "pr_auc": 0.138,
+    "mcc": 0.2087,
+    "tn": 1515.0,
+    "fp": 1397.0,
+    "fn": 5.0,
+    "tp": 143.0
+   },
+   "val": {
+    "accuracy": 0.5279,
+    "precision": 0.0909,
+    "recall": 0.96,
+    "specificity": 0.5057,
+    "f1": 0.1661,
+    "roc_auc": 0.8236,
+    "pr_auc": 0.1523,
+    "mcc": 0.2011,
+    "tn": 491.0,
+    "fp": 480.0,
+    "fn": 2.0,
+    "tp": 48.0
+   },
+   "test": {
+    "accuracy": 0.5465,
+    "precision": 0.0909,
+    "recall": 0.9388,
+    "specificity": 0.5267,
+    "f1": 0.1658,
+    "roc_auc": 0.7963,
+    "pr_auc": 0.1306,
+    "mcc": 0.199,
+    "tn": 512.0,
+    "fp": 460.0,
+    "fn": 3.0,
+    "tp": 46.0
+   }
+  },
+  "RUSBoost (new)": {
+   "train": {
+    "accuracy": 0.9516,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.8128,
+    "pr_auc": 0.1305,
+    "mcc": 0.0,
+    "tn": 2912.0,
+    "fp": 0.0,
+    "fn": 148.0,
+    "tp": 0.0
+   },
+   "val": {
+    "accuracy": 0.951,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.8248,
+    "pr_auc": 0.1451,
+    "mcc": 0.0,
+    "tn": 971.0,
+    "fp": 0.0,
+    "fn": 50.0,
+    "tp": 0.0
+   },
+   "test": {
+    "accuracy": 0.952,
+    "precision": 0.0,
+    "recall": 0.0,
+    "specificity": 1.0,
+    "f1": 0.0,
+    "roc_auc": 0.8222,
+    "pr_auc": 0.1399,
+    "mcc": 0.0,
+    "tn": 972.0,
+    "fp": 0.0,
+    "fn": 49.0,
+    "tp": 0.0
+   }
+  }
+ },
+ "comparison": [
+  {
+   "modelo": "Logistic regression",
+   "conjunto": "val",
+   "MCC (all)": 0.266,
+   "MCC (top)": 0.2327,
+   "Δ MCC": -0.0332,
+   "Recall (all)": 0.86,
+   "Recall (top)": 0.84,
+   "PR-AUC (all)": 0.275,
+   "PR-AUC (top)": 0.2593
+  },
+  {
+   "modelo": "Logistic regression",
+   "conjunto": "test",
+   "MCC (all)": 0.2794,
+   "MCC (top)": 0.2601,
+   "Δ MCC": -0.0193,
+   "Recall (all)": 0.898,
+   "Recall (top)": 0.898,
+   "PR-AUC (all)": 0.2163,
+   "PR-AUC (top)": 0.2062
+  },
+  {
+   "modelo": "KNN",
+   "conjunto": "val",
+   "MCC (all)": 0.2196,
+   "MCC (top)": 0.2201,
+   "Δ MCC": 0.0004,
+   "Recall (all)": 0.84,
+   "Recall (top)": 0.92,
+   "PR-AUC (all)": 0.2715,
+   "PR-AUC (top)": 0.1936
+  },
+  {
+   "modelo": "KNN",
+   "conjunto": "test",
+   "MCC (all)": 0.243,
+   "MCC (top)": 0.2199,
+   "Δ MCC": -0.0231,
+   "Recall (all)": 0.8776,
+   "Recall (top)": 0.898,
+   "PR-AUC (all)": 0.2291,
+   "PR-AUC (top)": 0.1606
+  },
+  {
+   "modelo": "Decision tree",
+   "conjunto": "val",
+   "MCC (all)": 0.2364,
+   "MCC (top)": 0.2011,
+   "Δ MCC": -0.0353,
+   "Recall (all)": 0.94,
+   "Recall (top)": 0.96,
+   "PR-AUC (all)": 0.1574,
+   "PR-AUC (top)": 0.1523
+  },
+  {
+   "modelo": "Decision tree",
+   "conjunto": "test",
+   "MCC (all)": 0.1967,
+   "MCC (top)": 0.199,
+   "Δ MCC": 0.0023,
+   "Recall (all)": 0.8367,
+   "Recall (top)": 0.9388,
+   "PR-AUC (all)": 0.1624,
+   "PR-AUC (top)": 0.1306
+  },
+  {
+   "modelo": "RUSBoost (new)",
+   "conjunto": "val",
+   "MCC (all)": 0.2266,
+   "MCC (top)": 0.0,
+   "Δ MCC": -0.2266,
+   "Recall (all)": 0.58,
+   "Recall (top)": 0.0,
+   "PR-AUC (all)": 0.1851,
+   "PR-AUC (top)": 0.1451
+  },
+  {
+   "modelo": "RUSBoost (new)",
+   "conjunto": "test",
+   "MCC (all)": 0.2565,
+   "MCC (top)": 0.0,
+   "Δ MCC": -0.2565,
+   "Recall (all)": 0.6327,
+   "Recall (top)": 0.0,
+   "PR-AUC (all)": 0.1799,
+   "PR-AUC (top)": 0.1399
+  }
+ ],
+ "best_model_red": "Logistic regression",
+ "costs": [
+  {
+   "estrategia": "No one is screened (everyone is \"no stroke\")",
+   "false negatives": 49,
+   "false positives": 0,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 479.92
+  },
+  {
+   "estrategia": "Everyone is flagged as \"at risk\"",
+   "false negatives": 0,
+   "false positives": 972,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 952.01
+  },
+  {
+   "estrategia": "Logistic regression (all features)",
+   "false negatives": 5,
+   "false positives": 281,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 324.19
+  },
+  {
+   "estrategia": "KNN (all features)",
+   "false negatives": 6,
+   "false positives": 323,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 375.12
+  },
+  {
+   "estrategia": "Decision tree (all features)",
+   "false negatives": 8,
+   "false positives": 374,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 444.66
+  },
+  {
+   "estrategia": "RUSBoost (new) (all features)",
+   "false negatives": 18,
+   "false positives": 160,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 333.01
+  },
+  {
+   "estrategia": "Logistic regression (important features)",
+   "false negatives": 5,
+   "false positives": 310,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 352.6
+  },
+  {
+   "estrategia": "KNN (important features)",
+   "false negatives": 5,
+   "false positives": 380,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 421.16
+  },
+  {
+   "estrategia": "Decision tree (important features)",
+   "false negatives": 3,
+   "false positives": 460,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 479.92
+  },
+  {
+   "estrategia": "RUSBoost (new) (important features)",
+   "false negatives": 49,
+   "false positives": 0,
+   "expected cost per 1,000 patients (FN=10, FP=1)": 479.92
+  }
+ ],
+ "cost_sensitivity": [
+  {
+   "FN cost / FP cost": 1,
+   "Logistic regression": 280.12,
+   "No one is screened": 47.99
+  },
+  {
+   "FN cost / FP cost": 2,
+   "Logistic regression": 285.01,
+   "No one is screened": 95.98
+  },
+  {
+   "FN cost / FP cost": 5,
+   "Logistic regression": 299.71,
+   "No one is screened": 239.96
+  },
+  {
+   "FN cost / FP cost": 10,
+   "Logistic regression": 324.19,
+   "No one is screened": 479.92
+  },
+  {
+   "FN cost / FP cost": 20,
+   "Logistic regression": 373.16,
+   "No one is screened": 959.84
+  },
+  {
+   "FN cost / FP cost": 50,
+   "Logistic regression": 520.08,
+   "No one is screened": 2399.61
+  }
+ ]
+}
